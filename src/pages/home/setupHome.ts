@@ -1,5 +1,4 @@
 const ACCENT = "#3F3FE0"
-const ACCENT_2 = "#2F6BFF"
 
 /** The four rows of "Index of selected work". Empty href = the case is not ready yet. */
 const PROJECTS = [
@@ -67,11 +66,6 @@ export function setupHome(root: HTMLElement) {
       pick: () => set({ light: i }),
     })
     return {
-      accent: ACCENT,
-      accent2: ACCENT_2,
-      grad: `linear-gradient(135deg, ${ACCENT} 0%, ${ACCENT_2} 100%)`,
-      bloomOpacity: 1,
-      panelBg: "rgba(255,255,255,.6)",
       projects: PROJECTS.map((project, i) => ({
         ...project,
         num: `0${i + 1}`,

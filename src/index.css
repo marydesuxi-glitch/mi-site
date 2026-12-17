@@ -29,16 +29,9 @@ body {
   }
 }
 
-/* The one button shape of the site: Resume, Read case, Home Planner.app */
+/* The one button shape of the site: Resume, Read case, Home Planner.app.
+   Shape only: colour, text and padding stay with each button. */
 .btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  min-height: 44px;
-  padding: 0 20px;
   border-radius: var(--btn-radius);
   corner-shape: var(--btn-corner);
-  font-size: 15px;
-  font-weight: 500;
 }

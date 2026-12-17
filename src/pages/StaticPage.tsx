@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react"
+import { useLayoutEffect, useMemo, useRef } from "react"
 import { useNavigate } from "react-router"
 
 type StaticPageProps = {
@@ -21,8 +21,13 @@ export default function StaticPage({
 }: StaticPageProps) {
   const navigate = useNavigate()
   const ref = useRef<HTMLDivElement>(null)
+  // The same object on every render: with a new one React writes the raw html again
+  // and wipes everything that setup() has filled in.
+  const content = useMemo(() => ({ __html: html }), [html])
+  const go = useRef(navigate)
+  go.current = navigate
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.title = title
     const root = ref.current
     if (!root) return
@@ -38,7 +43,7 @@ export default function StaticPage({
       if (!href || event.metaKey || event.ctrlKey || event.shiftKey) return
       event.preventDefault()
       if (href.startsWith("#/")) {
-        navigate(href.slice(1))
+        go.current(href.slice(1))
         return
       }
       const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -51,12 +56,12 @@ export default function StaticPage({
       root.removeEventListener("click", onClick)
       cleanup()
     }
-  }, [title, html, setup, navigate])
+  }, [title, html, setup])
 
   return (
     <>
       <style>{css}</style>
-      <div ref={ref} dangerouslySetInnerHTML={{ __html: html }} />
+      <div ref={ref} dangerouslySetInnerHTML={content} />
     </>
   )
 }
