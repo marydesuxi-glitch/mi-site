@@ -251,7 +251,7 @@ export default function CasePage() {
               just talk about them
             </h1>
             <a
-              className="pill"
+              className="pill btn"
               href="https://share.icandesign.app/"
               target="_blank"
               rel="noreferrer"

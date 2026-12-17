@@ -9,3 +9,36 @@ body {
   margin: 0;
   background: #fff;
 }
+
+/* Figma's "corner smoothing 60%". Browsers with corner-shape (Chrome, Edge) draw a superellipse:
+   the curve starts 1.6 times further from the corner and keeps the same cut as the given radius.
+   Other browsers show the ordinary rounding. Use: border-radius: calc(16px * var(--smooth)); corner-shape: var(--corner) */
+:root {
+  --smooth: 1;
+  --corner: round;
+  --btn-radius: 18px;
+  --btn-corner: round;
+}
+@supports (corner-shape: superellipse(2)) {
+  :root {
+    --smooth: 1.6;
+    --corner: superellipse(1.78);
+    /* 18px on a 44px button: the smoothing takes the whole height */
+    --btn-radius: 22px;
+    --btn-corner: superellipse(1.34);
+  }
+}
+
+/* The one button shape of the site: Resume, Read case, Home Planner.app */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: var(--btn-radius);
+  corner-shape: var(--btn-corner);
+  font-size: 15px;
+  font-weight: 500;
+}
